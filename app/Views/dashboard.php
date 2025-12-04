@@ -19,7 +19,7 @@ $userName = $_SESSION['user_name'] ?? 'User';
       <a href="<?= e(BASE_URL . 'index.php?page=profile') ?>" class="btn btn-outline-primary">
             Profile
         </a>
-      <a href="<?= e(BASE_URL . 'index.php?page=transactions') ?>" class="btn btn-primary">Lịch sử giao dịch</a>
+      <a href="<?= e(BASE_URL . 'index.php?page=transactions') ?>" class="btn btn-outline-primary">Lịch sử giao dịch</a>
       <a href="<?= e(BASE_URL . 'index.php?page=logout') ?>" class="btn btn-outline-secondary">Logout</a>
     </div>
   </div>
