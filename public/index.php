@@ -58,6 +58,22 @@ switch($page) {
         else redirect(BASE_URL . 'index.php?page=transactions');
         break;
 
+    // Profile
+    case 'profile':
+        requireLogin();
+        (new ProfileController())->show();
+        break;
+    case 'profile_edit':
+        requireLogin();
+        (new ProfileController())->edit();
+        break;
+    case 'profile_update':
+        requireLogin();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') (new ProfileController())->update();
+        else redirect(BASE_URL . 'index.php?page=profile');
+        break;
+
+
     default:
         // default to dashboard
         requireLogin();

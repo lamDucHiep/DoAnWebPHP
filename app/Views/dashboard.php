@@ -16,6 +16,9 @@ $userName = $_SESSION['user_name'] ?? 'User';
   <div class="d-flex justify-content-between align-items-center">
     <h3>Xin chào, <?= e($userName) ?></h3>
     <div>
+      <a href="<?= e(BASE_URL . 'index.php?page=profile') ?>" class="btn btn-outline-primary">
+            Profile
+        </a>
       <a href="<?= e(BASE_URL . 'index.php?page=transactions') ?>" class="btn btn-primary">Lịch sử giao dịch</a>
       <a href="<?= e(BASE_URL . 'index.php?page=logout') ?>" class="btn btn-outline-secondary">Logout</a>
     </div>
@@ -71,6 +74,32 @@ $userName = $_SESSION['user_name'] ?? 'User';
       <?php endif; ?>
     </div>
   </div>
+  <canvas id="incomeExpenseChart" height="80"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    const labels = <?= json_encode($chartLabels) ?>;
+    const incomeData = <?= json_encode($chartIncome) ?>;
+    const expenseData = <?= json_encode($chartExpense) ?>;
+
+    const ctx = document.getElementById('incomeExpenseChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: 'Thu', data: incomeData, fill: false, tension: 0.2 },
+          { label: 'Chi', data: expenseData, fill: false, tension: 0.2 }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+
 </div>
 </body>
 </html>

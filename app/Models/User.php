@@ -28,4 +28,36 @@ class User {
             'password' => $passwordHash
         ]);
     }
+
+    // kiểm tra email tồn tại (ngoại trừ 1 id nếu cần)
+    public function emailExists($email, $exceptUserId = null) {
+        if ($exceptUserId) {
+            $stmt = $this->pdo->prepare("SELECT id FROM users WHERE email = :email AND id != :id LIMIT 1");
+            $stmt->execute(['email' => $email, 'id' => $exceptUserId]);
+        } else {
+            $stmt = $this->pdo->prepare("SELECT id FROM users WHERE email = :email LIMIT 1");
+            $stmt->execute(['email' => $email]);
+        }
+        return (bool)$stmt->fetch();
+    }
+
+    // cập nhật name & email, và optional passwordHash (nếu null thì không đổi mật khẩu)
+    public function update($id, $name, $email, $passwordHash = null) {
+        if ($passwordHash !== null) {
+            $stmt = $this->pdo->prepare("UPDATE users SET name = :name, email = :email, password = :password WHERE id = :id");
+            return $stmt->execute([
+                'name' => $name,
+                'email' => $email,
+                'password' => $passwordHash,
+                'id' => $id
+            ]);
+        } else {
+            $stmt = $this->pdo->prepare("UPDATE users SET name = :name, email = :email WHERE id = :id");
+            return $stmt->execute([
+                'name' => $name,
+                'email' => $email,
+                'id' => $id
+            ]);
+        }
+    }
 }
