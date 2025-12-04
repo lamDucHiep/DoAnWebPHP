@@ -86,24 +86,24 @@ $action = $editing ? 'index.php?page=transaction_update' : 'index.php?page=trans
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-<div class="container mt-4">
+<!-- <div class="container mt-4">
   <div class="d-flex justify-content-between">
     <h4><?= e($title) ?></h4>
     <a href="<?= e(BASE_URL . 'index.php?page=transactions') ?>" class="btn btn-outline-secondary">Quay lại</a>
-  </div>
+  </div> -->
 
   <?php if ($msg = flash('error')): ?>
     <div class="alert alert-danger mt-3"><?= e($msg) ?></div>
   <?php endif; ?>
-
+<!-- 
   <div class="card mt-3">
     <div class="card-body">
       <form method="post" action="<?= e(BASE_URL . $action) ?>">
         <?php if ($editing): ?>
           <input type="hidden" name="id" value="<?= e($transaction['id']) ?>">
-        <?php endif; ?>
+        <?php endif; ?> -->
 
-        <div class="row mb-3">
+        <!-- <div class="row mb-3">
           <div class="col-md-3">
             <label class="form-label">Ngày</label>
             <input type="date" name="occurred_at" class="form-control" value="<?= e($transaction['occurred_at'] ?? date('Y-m-d')) ?>" required>
@@ -140,7 +140,7 @@ $action = $editing ? 'index.php?page=transaction_update' : 'index.php?page=trans
         <div class="d-grid gap-2 d-md-block">
           <button class="btn btn-primary" type="submit"><?= $editing ? 'Lưu' : 'Thêm' ?></button>
           <a class="btn btn-secondary" href="<?= e(BASE_URL . 'index.php?page=transactions') ?>">Hủy</a>
-        </div>
+        </div> -->
       </form>
     </div>
   </div>
